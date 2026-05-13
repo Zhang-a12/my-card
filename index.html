@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 80%; max-width: 300px; }
+        img { width: 100%; border-radius: 10px; margin-top: 15px; }
+        .wechat-box { background: #eee; padding: 10px; border-radius: 8px; margin: 15px 0; font-weight: bold; color: #333; }
+        .btn { background: #07c160; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 id="name">我的名片</h2>
+        <div class="wechat-box">微信号：<span id="wechat">未设置</span></div>
+        <button class="btn" onclick="copyWechat()">复制微信号</button>
+        <p style="font-size: 12px; color: #666;">长按下方二维码识别</p >
+        < img id="qrcode" src="" alt="二维码加载中...">
+    </div>
+
+    <script>
+        // 解析网址参数 (例如 ?n=张三&w=wx123&i=1)
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('n') || '我的名片';
+        const wechat = params.get('w') || '请添加';
+        const imgId = params.get('i') || 'default'; // 对应图片文件名
+
+        document.getElementById('name').innerText = name;
+        document.getElementById('wechat').innerText = wechat;
+        document.getElementById('qrcode').src = imgId + '.png'; // 自动找对应的图片
+
+        function copyWechat() {
+            const text = document.getElementById('wechat').innerText;
+            navigator.clipboard.writeText(text).then(() => alert('微信号已复制：' + text));
+        }
+    </script>
+</body>
+</html>
